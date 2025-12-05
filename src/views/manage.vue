@@ -64,7 +64,7 @@
           <td class="text-center">
             <img
               v-if="asset.image"
-              :src="'http://localhost/app123/api_php/uploads/' + asset.image"
+              :src="'http://localhost/67706406/api_php/uploads/' + asset.image"
               width="80"
               class="rounded"
               alt="รูปครุภัณฑ์"
@@ -159,7 +159,7 @@
                 <div v-if="isEditMode && editForm.image">
                   <p class="mt-2">รูปเดิม:</p>
                   <img
-                    :src="'http://localhost/app123/api_php/uploads/' + editForm.image"
+                    :src="'http://localhost/67706406/api_php/uploads/' + editForm.image"
                     width="100"
                     class="rounded"
                     alt="รูปครุภัณฑ์เดิม"
@@ -266,7 +266,7 @@ export default {
     // โหลดข้อมูล
     const fetchAssets = async () => {
       try {
-        const res = await fetch("http://localhost/app123/api_php/api_assets.php");
+        const res = await fetch("http://localhost/67706406/api_php/api_assets.php");
         const data = await res.json();
         assets.value = data.success ? data.data : [];
       } catch (err) {
@@ -320,7 +320,7 @@ export default {
       if (newImageFile.value) formData.append("image", newImageFile.value);
 
       try {
-        const res = await fetch("http://localhost/app123/api_php/api_assets.php", {
+        const res = await fetch("http://localhost/67706406/api_php/api_assets.php", {
           method: "POST",
           body: formData
         });
@@ -345,7 +345,7 @@ export default {
       formData.append("asset_id", id);
 
       try {
-        const res = await fetch("http://localhost/app123/api_php/api_assets.php", {
+        const res = await fetch("http://localhost/67706406/api_php/api_assets.php", {
           method: "POST",
           body: formData
         });
